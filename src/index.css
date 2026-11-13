@@ -1,0 +1,323 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Palette: canal green, cream paper, brass gold, Dutch brick.
+   "Daylight" is the default; "Evening" swaps to candlelit green-black.
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #f4eee3;
+  --paper-2: #ebe2d1;
+  --card: #fbf8f1;
+  --ink: #1b2520;
+  --ink-2: #435049;
+  --muted: #5f675f;
+  --line: rgb(27 37 32 / 0.12);
+  --line-strong: rgb(27 37 32 / 0.22);
+  --green: #1f3b31;
+  --green-2: #2c4f41;
+  --green-ink: #f3ecdf;
+  --gold: #8a6826;
+  --gold-bright: #c9a45b;
+  --gold-soft: #e3cf9f;
+  --brick: #9a4630;
+  --day-fri: #2e6a70;
+  --day-sat: #a5443a;
+  --day-sun: #9a7224;
+  --shadow: 0 1px 2px rgb(27 37 32 / 0.06), 0 12px 32px -12px rgb(27 37 32 / 0.18);
+  --pill: #1f3b31;
+  --pill-ink: #f3ecdf;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='day']) {
+    --paper: #0f1714;
+    --paper-2: #15211c;
+    --card: #18251f;
+    --ink: #f1e9da;
+    --ink-2: #cfc6b5;
+    --muted: #a39f92;
+    --line: rgb(241 233 218 / 0.12);
+    --line-strong: rgb(241 233 218 / 0.24);
+    --green: #182b24;
+    --green-2: #1d3229;
+    --green-ink: #f1e9da;
+    --gold: #d6b46e;
+    --gold-bright: #e2c27f;
+    --gold-soft: #cdb27a;
+    --brick: #d9826b;
+    --day-fri: #6fb3b8;
+    --day-sat: #e08b7c;
+    --day-sun: #dcb35e;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+    --pill: #d6b46e;
+    --pill-ink: #1b2520;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='night'] {
+  --paper: #0f1714;
+  --paper-2: #15211c;
+  --card: #18251f;
+  --ink: #f1e9da;
+  --ink-2: #cfc6b5;
+  --muted: #a39f92;
+  --line: rgb(241 233 218 / 0.12);
+  --line-strong: rgb(241 233 218 / 0.24);
+  --green: #182b24;
+  --green-2: #1d3229;
+  --green-ink: #f1e9da;
+  --gold: #d6b46e;
+  --gold-bright: #e2c27f;
+  --gold-soft: #cdb27a;
+  --brick: #d9826b;
+  --day-fri: #6fb3b8;
+  --day-sat: #e08b7c;
+  --day-sun: #dcb35e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+  --pill: #d6b46e;
+  --pill-ink: #1b2520;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-green: var(--green);
+  --color-green-2: var(--green-2);
+  --color-green-ink: var(--green-ink);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-soft: var(--gold-soft);
+  --color-brick: var(--brick);
+  --color-pill: var(--pill);
+  --color-pill-ink: var(--pill-ink);
+  --color-fri: var(--day-fri);
+  --color-sat: var(--day-sat);
+  --color-sun: var(--day-sun);
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --shadow-soft: var(--shadow);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.5s var(--ease-out-soft), color 0.5s var(--ease-out-soft);
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: #1b2520;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.font-display {
+  font-feature-settings: 'lnum' 0, 'onum' 1;
+}
+
+.lining,
+.font-display.lining {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1, 'onum' 0;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* subtle paper grain, pure CSS, no images */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(rgb(27 37 32 / 0.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.hairline {
+  background-image: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  height: 1px;
+}
+
+/* shimmering placeholder while photos load */
+.photo-skeleton {
+  background: linear-gradient(110deg, var(--paper-2) 8%, color-mix(in oklab, var(--paper-2), var(--card) 60%) 18%, var(--paper-2) 33%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+/* Leaflet tweaks: warm the basemap, restyle controls and popups */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--paper-2);
+}
+.map-day .leaflet-tile-pane {
+  filter: grayscale(0.8) sepia(0.3) brightness(1.05) contrast(0.9);
+}
+.map-night .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.75) sepia(0.15) brightness(0.82) contrast(0.92);
+}
+.leaflet-popup-content-wrapper {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-popup-content {
+  margin: 0;
+  width: 240px !important;
+  line-height: 1.45;
+}
+.leaflet-popup-tip {
+  background: var(--card);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+  top: 6px;
+  right: 6px;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.leaflet-control-attribution {
+  background: color-mix(in oklab, var(--card), transparent 15%) !important;
+  color: var(--muted) !important;
+  font-size: 10px;
+}
+.leaflet-control-attribution a {
+  color: var(--ink-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The birthday card prints on its own page */
+.print-card-sheet {
+  display: none;
+}
+@media print {
+  html[data-print='card'] #root {
+    display: none !important;
+  }
+  html[data-print='card'] .print-card-sheet {
+    display: block;
+    margin: 30mm auto 0;
+    max-width: 120mm;
+    padding: 16mm 14mm;
+    border: 0.6pt solid #c9a45b;
+    font-family: var(--font-display);
+    color: #2a2a24;
+  }
+  .pc-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 7.5pt;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #8a6826;
+  }
+  .pc-title {
+    font-size: 34pt;
+    font-style: italic;
+    text-align: center;
+    color: #1f3b31;
+    margin: 8mm 0;
+  }
+  .pc-body {
+    font-size: 15pt;
+    line-height: 1.5;
+  }
+  .pc-message {
+    margin-top: 4mm;
+    white-space: pre-line;
+  }
+  .pc-sign {
+    font-size: 15pt;
+    font-style: italic;
+    text-align: right;
+    margin-top: 8mm;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Print: a clean, ink-friendly itinerary for the selected tier
+   ------------------------------------------------------------------ */
+.print-only {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+  :root {
+    --paper: #fff;
+    --card: #fff;
+    --ink: #111;
+    --ink-2: #333;
+    --muted: #555;
+  }
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+}
